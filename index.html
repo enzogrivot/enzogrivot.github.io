@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Enzo Grivot, élève ingénieur INSA Lyon et responsable commercial</title>
+<link rel="canonical" href="https://enzogrivot.github.io/">
+<meta property="og:type" content="profile"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://enzogrivot.github.io/">
+<meta property="og:title" content="Enzo Grivot, élève ingénieur INSA Lyon et responsable commercial"><meta property="og:description" content="Je pilote des missions d'ingénierie pour des industriels, du premier appel à la livraison. Génie industriel, conseil, IA et entrepreneuriat.">
+<meta property="og:image" content="https://enzogrivot.github.io/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Portrait d'Enzo Grivot, moitié photo, moitié gravure">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#CDC6F7">
+<link rel="icon" type="image/png" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Enzo Grivot","url":"https://enzogrivot.github.io/","image":"https://enzogrivot.github.io/apercu.jpg","jobTitle":"Responsable commercial","worksFor":{"@type":"Organization","name":"ETIC INSA Technologies","url":"https://www.etic-insa.com/"},"affiliation":{"@type":"CollegeOrUniversity","name":"INSA Lyon"},"sameAs":["https://www.linkedin.com/in/enzogrivot-8779b8344"]}</script>
+<meta name="description" content="Je pilote des missions d'ingénierie pour des industriels, du premier appel à la livraison. Génie industriel, conseil, IA et entrepreneuriat.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Chaque chapitre a sa couleur franche, tirée de son sujet. Le nuage de points passe de l'un à l'autre. */
+@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--ink:#14183A;--lav:#CDC6F7;--pad:clamp(18px,5vw,84px);--disp:Anybody,"Arial Black",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lav);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);margin:0;font-weight:800;font-stretch:118%;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(31px,3.7vw,58px)}p{margin:0;text-wrap:pretty}a{color:inherit}ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:#fff;padding:12px}
+#world{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:2;pointer-events:none}
+.scene{position:relative;background:var(--g);color:var(--t,var(--ink))}
+.stick{position:sticky;top:0;height:100vh;height:100svh}
+.plain{position:relative;z-index:4;background:var(--g);color:var(--t,var(--ink))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Navigation */
+.bar{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;background:var(--ink);color:#fff;border-radius:99px;padding:0 8px;box-shadow:0 0 0 1px #ffffff2e}
+.bar a{display:flex;align-items:center;min-height:44px;padding:0 15px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.bar a:hover{color:var(--lav)}
+.index{position:fixed;z-index:20;right:16px;top:50%;transform:translateY(-50%);background:var(--ink);border-radius:99px;padding:9px 0;box-shadow:0 0 0 1px #ffffff2e;display:none}
+.index a{position:relative;display:grid;place-items:center;width:30px;height:27px}
+.index i{width:11px;height:11px;border-radius:9px;background:var(--c);box-shadow:0 0 0 1.5px #ffffff80;transition:height .3s,width .3s}
+.index a[aria-current] i{height:23px}
+.index span{position:absolute;right:38px;background:var(--ink);color:#fff;font-size:14px;line-height:1;padding:8px 12px;border-radius:99px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:.18s;pointer-events:none}
+.index a:hover span,.index a:focus-visible span{opacity:1;transform:none}
+@media(min-width:1000px) and (min-height:560px){.index{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#missions">Aller aux missions</a>
+<nav class="bar" aria-label="Navigation principale"><a href="#missions">Missions</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+<nav class="index" id="index" aria-label="Chapitres"></nav>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<div class="pin b" data-in="building" data-at="0,1.0,-.2" data-side="r" aria-hidden="true">Colonne montante</div><div class="pin b" data-in="building" data-at=".17,-.62,-.3" data-side="r" aria-hidden="true">Tableau d’étage</div><div class="pin b" data-in="building" data-at="-.25,-1.2,.2" data-side="l" aria-hidden="true">Tableau général</div>
+<div class="pin s" data-in="facade" data-at="-.52,1.17,.3" data-side="l" aria-hidden="true">En levage</div><div class="pin s" data-in="facade" data-at="-.05,-1.6,1.62" data-side="r" aria-hidden="true">En livraison</div><div class="pin s" data-in="facade" data-at="-1.28,-1.0,0" data-side="l" aria-hidden="true">Posée</div>
+<div class="pin s" data-in="atelier" data-at="0" data-side="c" aria-hidden="true">Stock</div><div class="pin s" data-in="atelier" data-at="6" data-side="c" aria-hidden="true">Expédition</div>
+<div class="pin" data-city="dublin" aria-hidden="true">Dublin<small>février 2027</small></div><div class="pin" data-city="angers" aria-hidden="true">Angers<small>novembre 2026</small></div><div class="pin" data-city="lyon" aria-hidden="true">Lyon</div>
+
+<main>
+<style>
+#accueil{height:210vh}
+#accueil .stick{overflow:clip}
+#accueil h1{position:absolute;inset:clamp(74px,11.5vh,130px) var(--pad) auto;display:flex;justify-content:space-between;font-size:14.2vw;line-height:.8;font-weight:900;letter-spacing:-.035em;white-space:nowrap}
+#accueil h1 span{font-stretch:var(--w,100%)}
+#photo{position:absolute;z-index:1;top:13svh;left:50%;height:min(97svh,80vw);width:auto;transform:translateX(-50%);
+ --m1:linear-gradient(#000 var(--y0,-9px),transparent var(--y0,-9px),transparent var(--y1,-9px),#000 var(--y1,-9px));
+ --m2:radial-gradient(circle at var(--lx,-999px) var(--ly,-999px),transparent var(--lr,0px),#000 calc(var(--lr,0px) + 1px));
+ -webkit-mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-image:var(--m1),var(--m2);mask-composite:intersect}
+.scan{position:absolute;z-index:3;left:50%;width:min(85svh,70vw);height:2px;transform:translateX(-50%);background:#fff;top:0;opacity:0}
+.intro{position:absolute;z-index:4;bottom:clamp(24px,6vh,60px);left:var(--pad);width:min(18.5vw,330px)}
+.intro p{font-size:clamp(16px,1.35vw,21px);line-height:1.42;font-weight:500}
+.intro.r{left:auto;right:max(var(--pad),64px);width:min(17.5vw,280px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)}.btn:hover{background:#fff;color:var(--ink)}
+.intro small{font-size:14.5px;line-height:1.4;display:block}
+@media(max-width:999px){
+ #photo{top:auto;height:min(57svh,118vw);bottom:clamp(150px,21svh,190px)}
+ .foot{position:absolute;z-index:4;left:0;right:0;bottom:0;background:var(--lav);padding:16px var(--pad) 20px;min-height:clamp(150px,21svh,190px)}
+ .intro,.intro.r{position:static;width:auto}.intro p{font-size:16.5px;line-height:1.38;margin-bottom:12px}.intro small{display:none}.btns{margin:0}.btn{min-height:46px;padding:0 18px}
+ .scan{width:96vw}
+}
+@media(max-width:599px){#accueil h1{top:76px;display:block;font-size:23vw;line-height:.82}#accueil h1 span{display:block;line-height:.84}}
+@media(max-width:599px) and (max-height:720px){#photo{height:48svh}}
+@media(min-width:600px) and (max-width:999px){#accueil h1{top:84px}#photo{height:min(70svh,92vw)}}
+</style>
+<section class="scene" id="accueil" data-scene="portrait" data-name="Accueil" style="--g:#CDC6F7">
+ <div class="stick">
+  <h1 aria-label="Enzo Grivot"><span aria-hidden="true" id="w1">Enzo</span><span aria-hidden="true" id="w2">Grivot</span></h1>
+  <img id="photo" src="portrait.webp" width="1200" height="1373" alt="Portrait d'Enzo Grivot, costume bleu nuit et cravate, souriant" fetchpriority="high">
+  <div class="scan" id="scan"></div>
+  <div class="foot">
+   <div class="intro"><p>Responsable commercial d’ETIC INSA Technologies et élève ingénieur à l’INSA Lyon, je pilote des missions d’ingénierie, du premier appel à la livraison.</p></div>
+   <div class="intro r"><div class="btns"><a class="btn" href="#missions">Voir les missions</a><a class="btn o" href="#contact">Me contacter</a></div><small>Passez le curseur sur le portrait, puis faites défiler.</small></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#role{height:240vh}
+.half{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:80px var(--pad) 40px;width:min(57vw,1000px)}
+.say{font-family:var(--disp);font-weight:700;font-stretch:112%;font-size:clamp(27px,3.05vw,49px);line-height:1.16;letter-spacing:-.012em}
+.say b{font-weight:inherit;transition:opacity .25s}
+.who{font-size:17px;margin-top:26px;max-width:52ch;color:#D9D5F5}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:clamp(24px,5vh,54px);max-width:760px}
+.figs dt{font-family:var(--disp);font-weight:800;font-size:clamp(34px,3.9vw,62px);line-height:1;font-stretch:104%;color:#FFC400;white-space:nowrap}
+.figs dd{font-size:15.5px;line-height:1.38;margin-top:8px;color:#D9D5F5}
+@media(max-width:999px){
+ .half{width:auto;justify-content:flex-end;padding:0 var(--pad) max(22px,3svh)}
+ .say{font-size:clamp(23px,5.6vw,38px);line-height:1.14}.who{font-size:15.5px;margin-top:12px;line-height:1.42}.figs{gap:14px;margin-top:16px}.figs dt{font-size:clamp(26px,6.6vw,48px)}.figs dd{font-size:14px;line-height:1.3;margin-top:5px}
+}
+</style>
+<section class="scene" id="role" data-scene="team" data-name="Mon rôle" style="--g:#14183A;--t:#fff">
+ <div class="stick"><div class="half">
+  <h2 class="say" id="say">Un industriel décrit un problème. J’en fais une mission : je cadre le besoin, je réunis les bons ingénieurs, je signe, puis je livre.</h2>
+  <p class="who">Je suis responsable commercial et administrateur d’ETIC INSA Technologies, la Junior-Entreprise de l’INSA Lyon, où j’étudie le génie industriel. En avril 2027, j’en deviens co-dirigeant et directeur des partenariats.</p>
+  <dl class="figs">
+   <div><dt>30</dt><dd>chargés d’affaires dans le pôle que je dirige, une sphère chacun</dd></div>
+   <div><dt>+175 %</dt><dd>de chiffre d’affaires en développement commercial sur un an, à l’échelle du pôle</dd></div>
+   <div><dt>8</dt><dd>contrats signés avec 6 entreprises différentes depuis février 2026</dd></div>
+  </dl>
+ </div></div>
+</section>
+
+<style>
+.m{height:205vh}.m .half{width:min(47vw,760px)}
+.logo{display:block;align-self:flex-start;height:clamp(38px,5.4vh,50px);width:auto;margin-bottom:26px}
+.logo.w{filter:brightness(0) invert(1)}.logo.big{height:clamp(50px,7.6vh,70px)}
+.logo.txt{height:auto;font:800 clamp(21px,1.75vw,27px)/1 var(--disp);font-stretch:112%}
+.m .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin-top:22px;max-width:46ch;font-weight:500}
+.m dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin-top:26px;padding-top:20px;border-top:2px solid currentColor;max-width:600px;font-size:16.5px;line-height:1.45}
+.m dt{font-weight:700;white-space:nowrap}
+@media(max-width:999px){.m .half{width:auto}.logo{height:32px;margin-bottom:14px}.logo.big{height:42px}.logo.txt{font-size:19px}.m h2{font-size:clamp(25px,6.3vw,42px)}.m .lead{margin-top:10px;font-size:16px;line-height:1.42}.m dl{margin-top:13px;padding-top:12px;gap:6px 14px;font-size:15px;line-height:1.38}}
+</style>
+<section class="scene m" id="missions" data-scene="tunnel" data-name="Colas Rail" style="--g:#FFC400;--t:#1D1A10">
+ <div class="stick"><div class="half">
+  <img class="logo big" src="colas-rail-noir.svg" alt="Colas Rail" width="140" height="45">
+  <h2>Savoir qui est dans le tunnel, à chaque instant</h2>
+  <p class="lead">Un système à badges RFID passifs recense les opérateurs d’un chantier de tunnel ferroviaire et contrôle les accès.</p>
+  <dl><dt>Mon rôle</dt><dd>Traduire la contrainte du terrain en système embarqué, puis tenir la relation client sur toute la durée du chantier.</dd><dt>État</dt><dd>Signée en février 2026, en clôture</dd></dl>
+ </div></div>
+</section>
+<section class="scene m" id="cnr" data-scene="river" data-name="CNR" style="--g:#00545F;--t:#fff">
+ <div class="stick"><div class="half">
+  <img class="logo w" src="cnr.png" alt="Compagnie Nationale du Rhône" width="355" height="96">
+  <h2>Mettre les sédiments du Rhône sur une carte</h2>
+  <p class="lead">Les prélèvements des campagnes de dragage deviennent une base géographique structurée, prête à être interrogée.</p>
+  <dl><dt>Mon rôle</dt><dd>Resserrer la demande : un seul livrable cartographique, à la place de l’application web envisagée au départ.</dd><dt>État</dt><dd>En cours</dd></dl>
+ </div></div>
+</section>
+<section class="scene m" id="eiffage" data-scene="building" data-name="Eiffage" style="--g:#1C3DE3;--t:#fff">
+ <div class="stick"><div class="half">
+  <img class="logo w" src="eiffage.png" alt="Eiffage Énergie Systèmes" width="508" height="96">
+  <h2>Tirer les plans électriques de la maquette</h2>
+  <p class="lead">Pour Eiffage Énergie Systèmes, nous automatisons les livrables électriques, de la maquette BIM aux bilans de puissance et au logiciel de calcul.</p>
+  <dl><dt>Mon rôle</dt><dd>Réunir un profil génie électrique et un profil informatique, puis commencer par un audit des méthodes de travail.</dd><dt>État</dt><dd>Audit en clôture, second contrat signé en décembre 2026</dd></dl>
+ </div></div>
+</section>
+<section class="scene m" id="axis" data-scene="facade" data-name="AXIS Bâtiment" style="--g:#9CD0F7;--t:#14183A">
+ <div class="stick"><div class="half">
+  <span class="logo txt">AXIS Bâtiment</span>
+  <h2>Suivre chaque pierre jusqu’à la façade</h2>
+  <p class="lead">Une application web suit les livraisons de pierres massives pour des façades en pierre de taille.</p>
+  <dl><dt>Mon rôle</dt><dd>Transformer un premier rendez-vous de prospection, en octobre, en contrat signé six semaines plus tard.</dd><dt>État</dt><dd>Signée en décembre 2026</dd></dl>
+ </div></div>
+</section>
+<style>
+.wrap{max-width:1720px;padding:clamp(64px,10vh,130px) max(var(--pad),66px) clamp(64px,10vh,130px) var(--pad)}@media(max-width:999px){.wrap{padding-right:var(--pad)}}
+.etic h2{font-size:clamp(34px,5.2vw,86px);font-weight:900;max-width:19ch}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px clamp(30px,5vw,90px);align-items:end;padding:clamp(48px,8.5vh,96px) 0;border-bottom:4px solid var(--ink)}
+.act:last-child{border:0;padding-bottom:0}
+.act h3{font-weight:900;font-size:clamp(40px,5.7vw,100px);line-height:.92;font-stretch:var(--s,96%);letter-spacing:-.03em;white-space:nowrap}
+.act p{margin-top:22px;max-width:40ch;font-size:clamp(17px,1.4vw,20px);font-weight:500}
+.vis{height:clamp(250px,37vh,370px)}
+.stair{display:flex;align-items:flex-end;gap:6px}
+.stair i{position:relative;flex:1;height:calc(var(--h)*1%);background:var(--c,#DEDBEF);border-radius:3px;transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*55ms)}
+.stair span{position:absolute;left:50%;bottom:16px;height:0;line-height:0;transform-origin:0 0;transform:rotate(-90deg);white-space:nowrap;font:700 16px/0 "Instrument Sans",system-ui,sans-serif;color:var(--k);transition:opacity .4s .7s}
+.pre .stair span{opacity:0}
+.pre .stair i{transform:scaleY(.04)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.deck i{position:relative;font-style:normal;background:#F1EFFB;border-radius:3px;padding:14px 16px;overflow:hidden;display:flex;flex-direction:column;gap:9px}
+.deck b{font:700 clamp(14px,1.15vw,17px)/1 var(--disp);font-stretch:104%;color:var(--k);z-index:1;transition:color .3s}
+.deck i::before{content:"";position:absolute;inset:0 0 auto;height:43px;background:var(--c);transform-origin:left;transition:transform .45s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--i)*230ms)}
+.deck u{height:8px;border-radius:9px;background:#B9B4DC;width:var(--w);transform-origin:left;transition:transform .4s linear;transition-delay:calc(var(--i)*230ms + var(--j)*90ms + 180ms)}.deck u:first-of-type{margin-top:14px}
+.pre .deck i::before,.pre .deck u{transform:scaleX(0)}.pre .deck b{color:#14183A}
+.split{display:grid;grid-template-rows:auto minmax(0,.7fr) auto minmax(0,1.3fr);gap:9px}
+.split span{font-weight:600;font-size:15.5px;line-height:1.2}.split span+div+span{margin-top:9px}
+.split div{display:flex;gap:6px}.split i{flex:1;border-radius:3px;background:var(--c,#DEDBEF);transition:flex-grow 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);transform-origin:bottom}
+.pre .split i.n{flex-grow:.001}
+@media(max-width:999px){.act{grid-template-columns:minmax(0,1fr);gap:26px;padding:44px 0}.act h3{font-size:clamp(36px,11.2vw,84px);font-stretch:92%}.act p{margin-top:12px;font-size:16.5px}.vis{height:270px}.stair{gap:4px}.stair span{font-size:14px;bottom:10px}.deck{gap:8px}.deck i{padding:14px 10px}.deck b{font-size:13px}}
+</style>
+<section class="plain etic" id="etic" data-name="Chez ETIC" style="--g:#fff"><div class="wrap">
+ <h2>Ce que j’ai changé chez ETIC</h2>
+ <div class="act">
+  <div><h3>Former</h3><p>La formation des nouveaux commerciaux est reconstruite en dix séances, calées sur le cycle de vente. Quatre n’existaient pas avant.</p></div>
+  <div class="vis stair" role="img" aria-label="Dix séances, dont quatre nouvelles : qualification, du besoin à l’offre, atelier pitch, fidélisation" id="stair"></div>
+ </div>
+ <div class="act">
+  <div><h3>Automatiser</h3><p>Je contribue à l’outil interne qui transforme le cadrage d’un projet en proposition commerciale complète.</p></div>
+  <div class="vis deck" role="img" aria-label="Les parties d’une proposition commerciale générées automatiquement" id="deck"></div>
+ </div>
+ <div class="act">
+  <div><h3>Restructurer</h3><p>Après l’analyse de 110 études vendues par la structure, l’offre est passée de trois à quatre pôles.</p></div>
+  <div class="vis split" role="img" aria-label="Trois pôles avant, quatre pôles depuis juillet 2026"><span>Avant</span><div><i></i><i></i><i></i></div><span>Depuis juillet 2026</span><div><i style="--c:#1C3DE3"></i><i style="--c:#CDC6F7"></i><i style="--c:#FFC400"></i><i class="n" style="--c:#FF6236"></i></div></div>
+ </div>
+</div></section>
+
+<style>
+#poles{height:165vh}
+.cols{display:flex}
+.cols article{flex:1 1 0;display:flex;flex-direction:column;background:var(--c);color:var(--k);padding:84px clamp(18px,2.1vw,36px) clamp(24px,5vh,52px);transition:flex-grow .7s cubic-bezier(.2,.8,.2,1);outline-offset:-10px}
+.cols article:last-child{padding-right:max(66px,2.1vw)}
+.cols article:hover,.cols article:focus-visible{flex-grow:1.42}
+.spot{flex:1;min-height:0}
+.cols h3{font-weight:900;font-size:clamp(25px,2.75vw,50px);line-height:1;font-stretch:100%;white-space:nowrap}
+.cols ul{margin-top:18px;border-top:2px solid currentColor;min-height:9.4em;width:min(21vw,100%)}
+.cols li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 32%,transparent);font-size:clamp(15px,1.15vw,17.5px);line-height:1.3;font-weight:500}
+@media(min-width:1000px) and (max-height:780px){.cols article{padding-top:70px;padding-bottom:20px}.cols li{padding:6px 0;font-size:15px}.cols ul{margin-top:12px;min-height:0}}
+@media(max-width:999px){#poles{height:140vh}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.cols article,.cols article:last-child{padding:12px 14px 14px}.cols article:nth-child(-n+2){padding-top:64px}.cols h3{font-size:clamp(20px,5.3vw,38px);font-stretch:92%}.cols ul{width:auto;margin-top:9px;min-height:0}.cols li{padding:4px 0;font-size:14px;line-height:1.25;border:0}}
+</style>
+<section class="scene" id="poles" data-scene="poles" data-name="Les quatre pôles" data-dot="conic-gradient(#FFC400 25%,#FF6236 0 50%,#CDC6F7 0 75%,#1C3DE3 0)" style="--g:#1C3DE3;--t:#fff" aria-label="Les quatre pôles de l’offre d’ETIC">
+ <div class="stick cols">
+  <article tabindex="0" style="--c:#1C3DE3;--k:#fff"><div class="spot"></div><h3>Digital</h3><ul><li>Logiciels métier</li><li>Applications mobiles</li><li>Sites web</li><li>Cybersécurité</li></ul></article>
+  <article tabindex="0" style="--c:#CDC6F7;--k:#14183A"><div class="spot"></div><h3>Data et IA</h3><ul><li>Automatisations</li><li>Chatbots</li><li>Visualisation de données</li><li>Traitement de données</li></ul></article>
+  <article tabindex="0" style="--c:#FFC400;--k:#1D1A10"><div class="spot"></div><h3>Stratégie</h3><ul><li>Audit et accompagnement</li><li>Études de faisabilité</li><li>Analyse environnementale</li><li>Benchmark</li></ul></article>
+  <article tabindex="0" style="--c:#FF6236;--k:#1C0F0A"><div class="spot"></div><h3>Ingénierie</h3><ul><li>Conception mécanique</li><li>Simulation</li><li>Automatisme et IoT</li><li>Génie civil et urbanisme</li></ul></article>
+ </div>
+</section>
+
+<style>
+#profil{height:215vh}#profil .half{width:min(48vw,780px)}#profil dl{gap:14px 22px}
+@media(max-width:999px){#profil .half{width:auto}#profil dl{gap:7px 14px}}
+</style>
+<section class="scene m" id="profil" data-scene="atelier" data-name="Profil ingénieur" style="--g:#FFB3C7;--t:#14183A">
+ <div class="stick"><div class="half">
+  <h2>Faire mieux tourner l’industrie</h2>
+  <p class="lead">Au département Génie industriel de l’INSA Lyon, j’apprends à concevoir, piloter et améliorer des systèmes de production, de l’atelier à la supply chain.</p>
+  <dl><dt>Cette année</dt><dd>Recherche opérationnelle, algorithmique en Python, gestion de production sur ERP, statistiques et plans d’expériences, automatisme</dd><dt>Ensuite</dt><dd>Supply chain, lean management, science des données, pilotage d’atelier, industrie 4.0</dd><dt>Mon moteur</dt><dd>L’intelligence artificielle et l’innovation quand elles améliorent un process réel, et l’envie d’entreprendre</dd></dl>
+ </div></div>
+</section>
+
+<style>
+#dublin{height:260vh}
+#dublin .half{width:min(46vw,740px)}
+#dublin p{margin-top:20px;max-width:48ch;font-size:clamp(16px,1.35vw,19px)}
+.pin{position:fixed;z-index:3;opacity:0;left:0;top:0;font-weight:700;font-size:16px;line-height:1.25;white-space:nowrap;pointer-events:none;will-change:transform;color:#fff;background:#002C1C;padding:6px 11px;border-radius:6px}.pin.b{background:#0B1A78}.pin.s{background:#14183A}@media(max-width:599px){.pin.b,.pin.s{display:none}}
+.pin small{display:block;font-weight:500;font-size:14px}
+@media(max-width:999px){#dublin .half{width:auto}#dublin p{margin-top:12px;font-size:16px;line-height:1.45}.pin{font-size:14px}.pin small{font-size:13px}}
+</style>
+<section class="scene" id="dublin" data-scene="europe" data-name="Dublin" style="--g:#00492F;--t:#fff">
+ <div class="stick">
+  <div class="half">
+  <h2>Gagné à Angers. La suite se joue à Dublin.</h2>
+  <p>En novembre 2026, au Congrès national d’hiver des Junior-Entreprises, notre équipe de quatre a remporté le business game international : un cas de stratégie, défendu en anglais devant un jury.</p>
+  <p>En février 2027, nous représenterons la France au business game européen organisé par Google, à Dublin, face aux équipes d’autres pays d’Europe.</p>
+ </div></div>
+</section>
+
+<style>
+.gantt{position:relative;margin-top:44px;--l:min(36%,430px)}
+.months{position:relative;height:34px;margin-left:var(--l);border-bottom:3px solid var(--ink)}
+.months b{position:absolute;bottom:7px;font:700 17px/1 var(--disp);font-stretch:104%}
+.row{display:grid;grid-template-columns:var(--l) minmax(0,1fr);align-items:center;border-bottom:1px solid #14183a2e;padding:15px 0}
+.row div:first-child{padding-right:26px}.row h3{font-size:19px;font-stretch:104%;font-weight:700;line-height:1.2}.row p{font-size:15.5px;line-height:1.42;margin-top:4px}
+.trk{position:relative;height:40px}
+.trk i{position:absolute;inset-block:0;left:calc(var(--a)*1%);width:calc(var(--b)*1%);background:var(--c);border-radius:4px;transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.trk i.open{border-radius:4px 0 0 4px;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}
+.trk i.d{width:30px;height:30px;top:5px;margin-left:-15px;rotate:45deg;border-radius:4px;transform-origin:center}
+.gantt.pre .trk i{transform:scaleX(0)}.gantt.pre .trk i.d{transform:scale(0)}
+.now,.cur{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none}
+.now span,.cur span{position:absolute;top:-24px;left:0;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13.5px;line-height:1;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.cur{background:#FF6236;opacity:0}.cur span{background:#FF6236;color:#1C0F0A}
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(30px,5vw,80px);margin-top:clamp(70px,11vh,120px)}
+.pal ul{margin-top:26px}.pal li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 18px;padding:15px 0;border-top:1px solid #14183a3d;line-height:1.42}.pal li>b{font:700 19px/1.35 var(--disp);font-stretch:100%}.pal h2{font-size:clamp(26px,2.5vw,38px)}
+@media(max-width:999px){.gantt{--l:0px}.row{grid-template-columns:minmax(0,1fr);gap:10px}.trk{height:26px}.trk i.d{width:20px;height:20px;top:3px;margin-left:-10px}.months b{font-size:15px}.row div:first-child{padding:0}.now,.cur{opacity:.0!important}.pal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="plain" id="parcours" data-name="Parcours" style="--g:#fff"><div class="wrap">
+ <h2>Mon parcours, en planning</h2>
+ <div class="gantt" id="gantt"></div>
+ <div class="pal">
+  <div><h2>Mes distinctions</h2><ul>
+   <li><b>2026</b><span>Vainqueur du business game international, Congrès national d’hiver des Junior-Entreprises, en équipe de quatre</span></li>
+   <li><b>2025</b><span>Bourse d’excellence de la Fondation AMETEK</span></li>
+   <li><b>2025</b><span>Certification Mantu Manager Program</span></li>
+   <li><b>2024</b><span>Baccalauréat mention très bien, 19,09/20</span></li>
+   <li><b>BIA</b><span>Brevet d’initiation aéronautique</span></li>
+  </ul></div>
+  <div><h2>Celles d’ETIC INSA Technologies</h2><ul>
+   <li><b>2026</b><span>Deuxième Junior-Entreprise d’ingénieurs de France</span></li>
+   <li><b>2025</b><span>Meilleure Junior-Entreprise d’ingénieurs de France</span></li>
+   <li><b>2025</b><span>Lauréate de la meilleure approche commerciale, parmi 200 Junior-Entreprises (CNJE)</span></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<style>#hors{height:220vh}#hors .half{width:min(43vw,660px)}#hors p{margin-top:20px;max-width:44ch;font-size:clamp(16.5px,1.4vw,20px)}
+@media(max-width:999px){#hors .half{width:auto}#hors p{margin-top:12px;font-size:16.5px}}</style>
+<section class="scene" id="hors" data-scene="mountain" data-name="Hors du bureau" style="--g:#241F63;--t:#fff">
+ <div class="stick"><div class="half">
+  <h2>Quand je raccroche, je grimpe</h2>
+  <p>Après plus de 500 appels à froid, il faut bien prendre l’air. Escalade, trail et bivouac dès que la météo le permet, musculation quatre fois par semaine, padel entre deux.</p>
+  <p>Côté voyages : la Mongolie, le Sénégal, les États-Unis, les îles Canaries, la Grèce et la Crète. Et un vrai penchant pour l’automobile, les Porsche en particulier.</p>
+ </div></div>
+</section>
+
+<style>
+#contact{height:170vh}#contact .half{width:min(56vw,900px);justify-content:center}
+#contact h2{font-size:clamp(38px,5.4vw,88px);font-weight:900}
+#contact .half>p{margin-top:22px;max-width:48ch;font-size:clamp(17px,1.4vw,20px);font-weight:500}
+.mail{display:inline-block;margin-top:34px;font:700 clamp(19px,2.1vw,32px)/1.2 var(--disp);font-stretch:100%;text-decoration-thickness:3px;text-underline-offset:7px;overflow-wrap:anywhere}
+#contact .btns{margin:26px 0 0}
+#contact footer{position:absolute;z-index:3;left:var(--pad);bottom:20px;font-size:14px;max-width:60ch}
+@media(max-width:999px){#contact{height:150vh}#contact .half{width:auto;justify-content:flex-end;padding-bottom:74px}#contact .half>p{margin-top:12px;font-size:16px;line-height:1.42}.mail{margin-top:16px}#contact .btns{margin-top:16px}#contact footer{font-size:13px;bottom:14px;right:var(--pad);line-height:1.35}}
+</style>
+<section class="scene" id="contact" data-scene="portrait" data-name="Contact" style="--g:#CDC6F7">
+ <div class="stick"><div class="half">
+  <h2>Un problème à cadrer ?</h2>
+  <p>Je vise le conseil en stratégie, en opérations et en technologie, puis l’entrepreneuriat. Écrivez-moi pour un stage, un partenariat ou une mission à confier à ETIC.</p>
+  <div><a class="mail" href="mailto:enzo.grivot@etic-insa.com">enzo.grivot@etic-insa.com</a></div>
+  <div class="btns"><button class="btn" id="copy" type="button">Copier l’adresse</button><a class="btn o" href="https://www.linkedin.com/in/enzogrivot-8779b8344">LinkedIn</a><a class="btn o" href="https://www.etic-insa.com/">Site d’ETIC</a></div>
+ </div>
+ <footer>Enzo Grivot, Lyon. Anglais C1, espagnol B1. Carte : Natural Earth. Site personnel hébergé par GitHub Pages.</footer></div>
+</section>
+<style>
+/* Écrans larges mais peu hauts (portable, fenêtre avec barres) */
+@media(min-width:1000px) and (max-height:780px){
+ .stick .half{padding-top:72px;padding-bottom:20px}
+ .stick .half h2{font-size:min(3.7vw,6.7vh)}.stick .half .say{font-size:min(2.9vw,5.5vh)}#contact .stick .half h2{font-size:min(5.4vw,10vh)}
+ .who{margin-top:16px;font-size:16px;line-height:1.45}.figs{margin-top:20px}.figs dt{font-size:min(3.6vw,7vh)}.figs dd{font-size:15px;line-height:1.32;margin-top:6px}
+ .logo{margin-bottom:18px}.m .lead{margin-top:16px;font-size:17px}.m dl{margin-top:18px;padding-top:16px;gap:8px 20px;font-size:16px}
+ #dublin p,#hors p{margin-top:14px;font-size:16.5px;line-height:1.48}#contact .half>p{margin-top:16px}.mail{margin-top:22px}#contact .btns{margin-top:18px}
+}
+</style>
+</main>
+
+<script src="scan.js"></script>
+<script src="europe.js"></script>
+<script src="shapes.js"></script>
+<script src="world.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
