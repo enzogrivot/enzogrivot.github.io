@@ -123,7 +123,7 @@
     world.resize(dpr);
     world.render({
       a: A.name, b: B.name, mix, time: calmT, animA: anim(A), animB: anim(B), ta: tf(i), tb: tf(j), flatA: i === 0 ? 1 : 0, flatB: 0,
-      eye: L(ca.eye, cb.eye), look: L(ca.look, cb.look), shift: L(shA, shB), clear, band, lens, wave, cells, grain: (big ? 1 : 1.3 * Math.max(1, kk * .5)) * lerp(grainOf(i), grainOf(j), e),
+      eye: L(ca.eye, cb.eye), look: L(ca.look, cb.look), shift: L(shA, shB), clear, band, lens, wave, cells, grain: (big ? 1 : 1.3 * Math.max(1, kk * .5)) * lerp(grainOf(i), grainOf(j), e) * Math.sqrt(world.n / world.draw),
       fogA: A.color, fogB: B.color, fog: [...f(A.name), ...f(B.name)],
     });
 
@@ -135,8 +135,8 @@
       p.style.transform = `translate(${mid ? x - p.offsetWidth / 2 : left ? x - p.offsetWidth - 22 : x + 24}px,${Math.min(y - p.offsetHeight / (mid ? 1 : 2), H - p.offsetHeight - 12)}px)`;
     });
 
-    // Machine modeste : moins de points, puis moins de pixels
-    if (!force && ++frames > 40) { slow = slow * .95 + dt * .05; if (slow > .03 && frames % 60 === 0) { if (world.draw > world.n * .5) world.draw = Math.floor(world.draw * .75); else dpr = Math.max(1, dpr * .8); slow = .016; } }
+    // Machine modeste : d'abord moins de pixels, puis un peu moins de points, grossis pour garder la même densité
+    if (!force && ++frames > 40) { slow = slow * .95 + dt * .05; if (slow > .03 && frames % 60 === 0) { if (dpr > 1) dpr = Math.max(1, dpr * .8); else if (world.draw === world.n) world.draw = Math.floor(world.n * .72); slow = .016; } }
     return s;
   }
 
